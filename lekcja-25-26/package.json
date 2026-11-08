@@ -1,9 +1,12 @@
 {
-  "name": "lekcja-25-26-powtorka",
+  "name": "lekcja-25-26",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "express": "5.2.1",
     "express-session": "1.19.0"
+  },
+  "engines": {
+    "node": ">=24.2.0 <25"
   }
 }

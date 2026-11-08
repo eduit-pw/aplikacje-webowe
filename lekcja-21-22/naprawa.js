@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 const app = express();
 app.use((req, res, next) => { console.log(req.method, req.path); });
 app.get('/ping', (req, res) => res.json({ ok: true }));

@@ -1,1 +1,6 @@
-{"type":"commonjs"}
+{
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0 <25"
+  }
+}

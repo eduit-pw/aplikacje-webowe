@@ -1,8 +1,11 @@
 {
   "name": "lekcja-35-36",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24.2.0 <25"
   }
 }

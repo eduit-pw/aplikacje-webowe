@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 const app = express();
 app.post('/echo', (req, res) => {
   if (typeof req.body?.nazwa !== 'string' || !req.body.nazwa.trim()) {

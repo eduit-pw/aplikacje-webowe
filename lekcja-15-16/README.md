@@ -1,8 +1,10 @@
 # JSON i wbudowany serwer HTTP w Node.js
 
-Node.js, CommonJS. Uruchamiaj node ścieżka/do/pliku.js. Moduły wbudowane nie wymagają instalacji.
+Node.js, ESM (import/export). Uruchamiaj node ścieżka/do/pliku.js. Moduły wbudowane nie wymagają instalacji.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
+
+Środowisko: Node.js 24.x. Pliki `.js` korzystają z `import`/`export`; najbliższy `package.json` ma `"type": "module"`. Katalog bieżącego pliku to `import.meta.dirname`, a katalog terminala to `process.cwd()`. Uruchomienie: `node nazwa.js`.
 
 ## Zadanie 1. Dostępne stanowiska - JSON do JSON | 15 minut, prowadzone
 

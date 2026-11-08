@@ -1,5 +1,5 @@
-const fs=require('node:fs/promises');
-const path=require('node:path');
+import * as fs from 'node:fs/promises';
+import * as path from 'node:path';
 const pomiary = [
   { id: 'A1', temperatura: 32 },
   { id: 'A2', temperatura: 24 },

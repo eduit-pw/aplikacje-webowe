@@ -2,11 +2,11 @@
 // - [ ] ETAP B: zaimplementuj logikę i uruchom próbę.
 // - [ ] ETAP C: przygotuj wynik i sprawdź granicę.
 
-const http = require('node:http');
+import * as http from 'node:http';
 
-const path = require('node:path');
+import * as path from 'node:path';
 
-const fs = require('node:fs/promises');
+import * as fs from 'node:fs/promises';
 
 const host = '127.0.0.1';
 

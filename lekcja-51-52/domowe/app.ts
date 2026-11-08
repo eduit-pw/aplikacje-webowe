@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
-enum Status { Nowe='nowe', Gotowe='gotowe' }
-@Component({selector:'app-root', standalone:true, styles:[`.gotowe{color:green}`], template:`
-<button (click)="status=Status.Gotowe">Zakończ</button>
-<p [class.gotowe]="status === Status.Nowe">
-@switch (status) {
-  @case (Status.Nowe) { Nowe }
-  @case ('Status.Gotowe') { Gotowe }
+import { Component, Injectable, inject, signal, computed } from '@angular/core';
+@Injectable({providedIn:'root'})
+export class Koszyk {
+  sztuki = signal(0);
+  suma = computed(() => this.sztuki() + 12);
+  dodaj():void { this.sztuki.update(n => n + 1); }
+  wyczysc():void { this.sztuki.set(1); }
 }
-</p><div style="background:blue;height:10px" [style.width.px]="postep"></div>
+@Component({selector:'app-lista', standalone:true, providers:[Koszyk], template:`
+<button (click)="k.dodaj()">Dodaj</button><p>{{ k.sztuki() }}</p>
 `})
-export class App {
-  readonly Status = Status;
-  status = Status.Nowe;
-  postep = 30;
-}
+export class Lista { k = inject(Koszyk); }
+@Component({selector:'app-root', standalone:true, imports:[Lista], template:`
+<app-lista/><p>Razem: {{ k.suma() }} zł</p><button (click)="k.wyczysc()">Wyczyść</button>
+`})
+export class App { k = inject(Koszyk); }

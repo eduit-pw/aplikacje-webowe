@@ -1,6 +1,6 @@
 # TypeScript: typy proste i `tsconfig.json`
 
-W folderze lekcji wykonaj npm install. Kompiluj każdy plik osobno: npx tsc src/zadanie1.ts --target ES2022 --module commonjs --outDir dist, potem node dist/zadanie1.js. Dla następnego zadania zmień nazwę pliku; dla diagnozy użyj src/naprawa.ts, dla pracy domowej domowe/review.ts.
+W folderze lekcji wykonaj `npm install`. Dla zadania 1: `npx tsc -p tsconfig.json`, następnie `node dist/zadanie1.js`. Dla zadania 2: `npx tsc -p tsconfig.zadanie2.json` i `node dist/zadanie2.js`; analogicznie zadanie 3. Diagnoza: `npx tsc -p tsconfig.naprawa.json`, potem `node dist/naprawa.js`. Domowe: `npx tsc -p tsconfig.domowe.json`, potem `node dist/review.js`. Przy globalnej instalacji kompilatora można użyć `tsc` zamiast `npx tsc`.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
 
@@ -46,7 +46,7 @@ Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 
 3. Sprawdź dodatnie, skończone ceny i dodatnie całkowite ilości. Niepoprawne wartości przerywają obliczenia z komunikatem.
 4. Oblicz sumę sztuk, kwotę przed rabatem, rabat i kwotę do zapłaty. Zmienna promocja ma typ boolean. Kwotę końcową zaokrąglij do dwóch miejsc i zachowaj jako liczbę.
 5. Wyświetl jeden obiekt JSON z polami sztuki,razemPrzedRabatem,rabatProcent,doZaplaty,promocja.
-6. Skompiluj: npx tsc src/zadanie3.ts --target ES2022 --module commonjs --outDir dist. Uruchom: node dist/zadanie3.js.
+6. Skompiluj: npx tsc -p tsconfig.zadanie3.json. Uruchom: node dist/zadanie3.js.
 7. Rozróżniaj kontrolę typu przez kompilator i sprawdzanie zakresu wartości w programie.
 
 **Oczekiwany wynik - przykład:** {"sztuki":6,"razemPrzedRabatem":43.5,"rabatProcent":10,"doZaplaty":39.15,"promocja":true}.

@@ -1,8 +1,7 @@
-import { Component, Injectable, inject, signal } from '@angular/core';
-@Injectable({providedIn:'root'}) export class Stan { liczba=signal(0); }
-@Component({selector:'app-akcja',standalone:true,providers:[Stan],template:`
-<button (click)="s.liczba.set(s.liczba()+1)">Dodaj alert</button>`})
-export class Akcja { s=inject(Stan); }
-@Component({selector:'app-root',standalone:true,imports:[Akcja],template:`
-<app-akcja/><p>Alerty: {{ s.liczba() }}</p>`})
-export class App { s=inject(Stan); }
+import { Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+@Component({selector:'app-oferta',standalone:true,template:'Oferta'}) export class Oferta {}
+@Component({selector:'app-info',standalone:true,template:'Informacje'}) export class Informacje {}
+@Component({selector:'app-root',standalone:true,imports:[RouterLink,RouterOutlet],template:`
+<a routerLink="/oferta">Oferta</a> <a routerLink="/info">Informacje</a><router-outlet/>`})
+export class App {}

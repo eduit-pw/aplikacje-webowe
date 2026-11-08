@@ -1,10 +1,13 @@
 {
   "name": "lekcja-23-24",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "express": "5.2.1",
     "express-session": "1.19.0",
     "cookie-parser": "1.4.7"
+  },
+  "engines": {
+    "node": ">=24.2.0 <25"
   }
 }

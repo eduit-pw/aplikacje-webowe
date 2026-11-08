@@ -1,12 +1,12 @@
-const fs = require('node:fs/promises');
-const path = require('node:path');
+import * as fs from 'node:fs/promises';
+import * as path from 'node:path';
 
 // Kopia biletu ma zachować pełną treść, w tym polskie znaki.
 // Każde uruchomienie odświeża aktualną kopię biletu.
 
 async function main() {
   const wejscie = path.join('dane', 'bilet.txt');
-  const katalog = path.join(__dirname, 'out');
+  const katalog = path.join(import.meta.dirname, 'out');
   const wyjscie = path.join(katalog, 'bilet_kopia.txt');
 
   const tekst = await fs.readFile(wejscie, 'ascii');

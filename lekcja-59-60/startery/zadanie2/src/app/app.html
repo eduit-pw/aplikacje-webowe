@@ -1,0 +1,12 @@
+<main class="container py-4" [class.ciemny]="pamiec.stan().motyw==='ciemny'">
+ <h1>Moje materiały</h1><p>Ulubione: {{pamiec.liczba()}}</p>
+ <div aria-label="Wygląd"><button (click)="pamiec.ustawMotyw('jasny')">Jasny</button>
+ <button (click)="pamiec.ustawMotyw('ciemny')">Ciemny</button></div>
+ <ul>@for(m of materialy;track m.id){
+ <li><a [href]="m.adres">{{m.tytul}}</a>
+ <button [attr.aria-pressed]="pamiec.stan().ulubione.includes(m.id)" (click)="pamiec.przelacz(m.id)">
+ {{pamiec.stan().ulubione.includes(m.id)?'Usuń z ulubionych':'Dodaj do ulubionych'}}</button></li>
+ }</ul>
+ <button (click)="pamiec.reset()">Przywróć ustawienia domyślne</button>
+ <p role="status">{{pamiec.komunikat()}}</p>
+</main>

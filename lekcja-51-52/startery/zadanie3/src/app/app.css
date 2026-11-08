@@ -1,2 +1,1 @@
-article { padding: 12px; margin: 12px 0; } .nowe{background:#fff3cd}.realizacja{background:#cfe2ff}.gotowe{background:#d1e7dd}
-.tor{height:12px;background:#ddd}.pasek{height:100%;background:#146c43}
+:host { display: block; padding: 24px; }

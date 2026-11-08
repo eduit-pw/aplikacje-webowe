@@ -1,8 +1,10 @@
 # Express: `req.params` i `req.query`
 
-W folderze lekcji: npm install, potem node nazwa.js. Używamy CommonJS. Przed uruchomieniem kolejnego serwera zatrzymaj poprzedni przez Ctrl+C.
+W folderze lekcji: npm install, potem node nazwa.js. Używamy ESM (import/export). Przed uruchomieniem kolejnego serwera zatrzymaj poprzedni przez Ctrl+C.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
+
+Środowisko: Node.js 24.x. Pliki `.js` korzystają z `import`/`export`; najbliższy `package.json` ma `"type": "module"`. Katalog bieżącego pliku to `import.meta.dirname`, a katalog terminala to `process.cwd()`. Uruchomienie: `node nazwa.js`.
 
 ## Zadanie 1. Uczeń wybrany przez ID | 15 minut, prowadzone
 

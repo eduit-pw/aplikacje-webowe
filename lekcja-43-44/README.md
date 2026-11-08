@@ -1,20 +1,20 @@
-# Angular: @if, przełączniki i filtrowanie
+# Angular: filtrowanie, @if, @switch i style
 
 Projekt Angular 20 standalone jest przygotowany. Po npm install uruchom npx ng serve i otwórz podany adres. Dla zadania N skopiuj pliki startery/zadanieN do projektu z zachowaniem ścieżek. Używaj własnych rozwiązań z wcześniejszych zadań tam, gdzie polecenie je rozwija.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
 
-## Zadanie 1. Widok zależny od boolean | 15 minut, prowadzone
+## Zadanie 1. Status zlecenia: @switch i kolor obramowania | 15 minut
 
 **Pliki:** [startery/zadanie1/src/app/app.ts](startery/zadanie1/src/app/app.ts).
 
-**Polecenie:**
+1. Użyj gotowego enum Status. Udostępnij go szablonowi jako pole klasy, a bieżący status ustaw na Nowe.
+2. Dodaj trzy przyciski zmieniające status: Nowe, W pracy, Gotowe.
+3. Przez @switch pokaż odpowiednio Oczekuje, Pracujemy albo Gotowe do odbioru.
+4. Metoda kolor() zwraca szary dla nowego, pomarańczowy dla pracy i zielony dla gotowego zlecenia. Podepnij wynik do `[style.border-color]` sekcji.
+5. Przed uruchomieniem przewidź wynik kliknięć W pracy, Gotowe, Nowe. Sprawdź wszystkie trzy stany.
 
-1. Utwórz dostępny=true, przycisk przełączający i @if/@else z tekstem Dostępny albo Niedostępny. Przewidź tekst po dwóch kliknięciach.
-
-**Oczekiwany wynik - przykład:** Dostępny → Niedostępny → Dostępny.
-
-**Sprawdź również:** Sprawdź stan początkowy i dwa kliknięcia.
+**Wynik:** opis i kolor zmieniają się zgodnie z tym samym stanem. W zadaniu 2 nadal ćwiczymy @if i checkbox.
 
 ## Zadanie 2. Checkbox a value | 18 minut, wspólne
 

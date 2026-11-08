@@ -4,6 +4,8 @@ Działający MongoDB na mongodb://127.0.0.1:27017. W folderze lekcji: npm instal
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
 
+Środowisko: Node.js 24.x. Pliki `.js` korzystają z `import`/`export`; najbliższy `package.json` ma `"type": "module"`. Katalog bieżącego pliku to `import.meta.dirname`, a katalog terminala to `process.cwd()`. Uruchomienie: `node nazwa.js`.
+
 ## Zadanie 1. Połączenie i odczyt, wspólnie | 15 minut, prowadzone
 
 **Pliki:** [api.js](api.js).

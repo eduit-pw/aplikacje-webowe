@@ -1,5 +1,5 @@
 {
-  "name": "inf04-angular-baza",
+  "name": "inf04-lekcja-59-60",
   "version": "1.0.0",
   "private": true,
   "dependencies": {
@@ -18,5 +18,9 @@
     "@angular/cli": "20.3.0",
     "@angular/compiler-cli": "20.3.0",
     "typescript": "5.9.3"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
   }
 }

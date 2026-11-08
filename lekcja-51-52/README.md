@@ -1,73 +1,72 @@
-# Angular: enum, @switch, dynamiczne klasy i style
+# Wspólne składanie aplikacji Angular: serwis, koszyk i podsumowanie
 
 Projekt Angular 20 standalone jest przygotowany. Po npm install uruchom npx ng serve i otwórz podany adres. Dla zadania N skopiuj pliki startery/zadanieN do projektu z zachowaniem ścieżek. Używaj własnych rozwiązań z wcześniejszych zadań tam, gdzie polecenie je rozwija.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
 
-## Zadanie 1. Status wybiera komunikat | 15 minut, prowadzone
+## Zadanie 1. Stan w serwisie | 15 minut, prowadzone
 
-**Pliki:** [startery/zadanie1/src/app/app.ts](startery/zadanie1/src/app/app.ts).
-
-**Polecenie:**
-
-1. Utwórz enum Status o wartościach nowe,w-realizacji,gotowe. Udostępnij enum jako pole Status w klasie.
-2. Stan początkowy Nowe, przyciski zmieniają status. @switch wybiera Oczekuje, Pracujemy albo Gotowe do odbioru.
-
-**Oczekiwany wynik - przykład:** Oczekuje → Pracujemy → Gotowe do odbioru.
-
-**Sprawdź również:** Sprawdź każdy dozwolony stan enum i odpowiadającą mu gałąź @switch.
-
-## Zadanie 2. Klasy i style z danych | 18 minut, wspólne
-
-**Pliki:** [startery/zadanie2/src/app/app.ts](startery/zadanie2/src/app/app.ts), [startery/zadanie2/src/app/app.html](startery/zadanie2/src/app/app.html), [startery/zadanie2/src/app/app.css](startery/zadanie2/src/app/app.css).
+**Pliki:** [startery/zadanie1/src/app/koszyk.service.ts](startery/zadanie1/src/app/koszyk.service.ts), [startery/zadanie1/src/app/app.ts](startery/zadanie1/src/app/app.ts).
 
 **Polecenie:**
 
-1. Utwórz dostępny=true i rozmiar 18. Element korzysta z ngClass: dostepny lub brak; ngStyle font-size.px z rozmiar i color z dostępności.
-2. Zaimportuj NgClass oraz NgStyle. W przełączniku zmieniaj boolean.
+1. Utwórz KoszykService providedIn root, signal sztuki=0, dodaj i wyczysc. App pobiera serwis inject i steruje licznikiem.
+2. Nie twórz go przez new. Najpierw wskaż właściciela stanu.
 
-**Oczekiwany wynik - przykład:** Rozmiar wynosi 18 px; zmiana dostępności zmienia klasę, kolor i ramkę.
+**Oczekiwany wynik - przykład:** 0 → 1 → 2 → 0 po dwóch dodaniach i wyczyszczeniu.
 
-**Sprawdź również:** Sprawdź obie wartości boolean i importy NgClass oraz NgStyle.
+**Sprawdź również:** Wskaż właściciela stanu i sprawdź pobranie serwisu przez inject.
 
-## Zadanie 3. Panel zamówień ze stanami | 25 minut, samodzielne
+## Zadanie 2. Pipe formatuje, nie zmienia danych | 18 minut, wspólne
 
-**Pliki:** [startery/zadanie3/src/app/app.ts](startery/zadanie3/src/app/app.ts), [startery/zadanie3/src/app/app.html](startery/zadanie3/src/app/app.html), [startery/zadanie3/src/app/app.css](startery/zadanie3/src/app/app.css).
-
-**Dane i kontekst:** Dane: Notes ID 1/2 szt./Nowe, Teczka ID 2/1 szt./WRealizacji, Długopis ID 3/3 szt./Gotowe.
+**Pliki:** [startery/zadanie2/src/app/app.ts](startery/zadanie2/src/app/app.ts), [startery/zadanie2/src/app/app.html](startery/zadanie2/src/app/app.html).
 
 **Polecenie:**
 
-1. Zdefiniuj enum Status i tablicę zamówień. Renderuj karty przez @for z trwałym ID.
-2. Przez @switch wyświetl opis bieżącego stanu.
-3. Użyj ngClass: Nowe ma żółte tło, WRealizacji niebieskie, Gotowe zielone.
-4. Dalej zmienia stan Nowe na WRealizacji, a potem na Gotowe. Dla Gotowe zablokuj przycisk i zabezpiecz metodę.
-5. Reset pojedynczego zamówienia przywraca Nowe, zachowując pozostałe rekordy.
-6. Przez ngStyle ustaw pasek na 0%,50%,100% zgodnie ze stanem. Korzystaj z wartości enum bez rzutowania dowolnego napisu na status.
-7. Stan aplikacji opisuj ustalonymi wartościami enum zamiast przypadkowymi napisami.
+1. W App nazwa=Notes, data=2026-10-04, kwota=17. Wyświetl uppercase, datę dd.MM.yyyy i currency PLN code 1.2-2.
+2. Importuj wymagane pipes. Pokaż również nieprzekształconą nazwę.
 
-**Oczekiwany wynik - przykład:** Trzy różne stany na starcie. Dwa Dalej dla Notes dają 100%, pozostałe zamówienia są bez zmian.
+**Oczekiwany wynik - przykład:** NOTES, Notes, 04.10.2026 oraz kwota 17 z kodem PLN i dwiema cyframi części dziesiętnej.
 
-**Sprawdź również:** Gotowe nie przechodzi dalej; Reset dotyczy jednego rekordu i przywraca 0%.
+**Sprawdź również:** Sprawdź, że pipe nie zmienia źródłowej nazwy ani kwoty.
+
+## Zadanie 3. Dwa widoki koszyka: wspólnie, potem własna zmiana | 25 minut, wspólna praca i samodzielna zmiana
+
+**Pliki:** [startery/zadanie3/src/app/koszyk.service.ts](startery/zadanie3/src/app/koszyk.service.ts), [startery/zadanie3/src/app/lista.ts](startery/zadanie3/src/app/lista.ts), [startery/zadanie3/src/app/podsumowanie.ts](startery/zadanie3/src/app/podsumowanie.ts), [startery/zadanie3/src/app/app.ts](startery/zadanie3/src/app/app.ts), [startery/zadanie3/src/app/app.html](startery/zadanie3/src/app/app.html), [startery/zadanie3/src/app/app.css](startery/zadanie3/src/app/app.css).
+
+**Dane i kontekst:** Dane koszyka: Notes 12 zł ×1 i Długopis 5 zł ×1. Najpierw zbudujcie całą aplikację wspólnie, potem wykonaj samodzielną zmianę.
+
+**Polecenie:**
+
+1. Umieść listę koszyka w serwisie providedIn root. Dodaj operacje zwiększania sztuk, usuwania i czyszczenia oraz wyliczanie sumy.
+2. Komponent Lista wyświetla pozycje i przyciski Dodaj oraz Usuń. Komponent Podsumowanie pokazuje sumę przez CurrencyPipe i Wyczyść.
+3. Oba komponenty pobierają ten sam serwis; App wyświetla oba. Dodanie Notes nie zmienia Długopisu.
+4. Sprawdź całą aplikację: start 17, dodanie Notes 29, usunięcie Długopisu 24, wyczyszczenie 0 i pusta lista.
+5. Od świeżego startu wykonaj samodzielnie limit 3 sztuk jednego produktu. Zablokuj przycisk przy 3 i zabezpiecz metodę w serwisie.
+6. Pokaż pierwszą próbę przed omówieniem. Dwa dodania Notes dają 41, trzecie pozostawia 41; dodanie Długopisu nadal działa.
+7. Udostępnij wspólny stan przez jedną instancję serwisu.
+
+**Oczekiwany wynik - przykład:** Start 17; dodanie Notes 29; usunięcie Długopisu 24; wyczyszczenie 0.
+
+**Sprawdź również:** Osobno od świeżego startu: dwa dodania Notes dają 41, trzecie nie zmienia 41; inny produkt nadal działa.
 
 <details><summary>Wskazówka</summary>
 
-Uruchom najmniejszy działający fragment. Sprawdź jeden rekord lub jedną akcję, a potem dodawaj kolejne wymagania.
+Sprawdź, czy oba komponenty pobierają tę samą instancję serwisu.
 
 </details>
 
-## Zadanie 4. Diagnoza: klasa bez stylu | 15 minut, diagnoza
+## Zadanie 4. Diagnoza: rozdzielony stan | 15 minut, diagnoza
 
 **Pliki:** [startery/zadanie4/src/app/app.ts](startery/zadanie4/src/app/app.ts).
 
 **Polecenie:**
 
-1. Tekst Alarm ma być czerwony. Klasa jest w HTML, ale wygląd jest niezgodny.
-2. Napraw CSS.
+1. Dodaj alert ma zwiększać licznik rodzica. Napraw lokalnego providera, który rozdziela stan.
 
-**Oczekiwany wynik - przykład:** Alarm ma czerwony tekst po poprawieniu selektora CSS.
+**Oczekiwany wynik - przykład:** Dodaj alert zwiększa licznik widoczny u rodzica.
 
-**Sprawdź również:** Sprawdź zgodność nazwy klasy w szablonie i arkuszu stylów.
+**Sprawdź również:** Sprawdź, że komponenty korzystają z tej samej instancji serwisu.
 
 W testy.md zapisz trzy próby: typową, graniczną i własną, z oczekiwaniem i rzeczywistym wynikiem. Dodaj krótką diagnozę.
 
@@ -75,23 +74,23 @@ W testy.md zapisz trzy próby: typową, graniczną i własną, z oczekiwaniem i 
 
 **Punkt wyjścia:** własna, działająca część podstawowa wskazana w poleceniu.
 
-Wybierz wariant opisany poniżej albo własny dodatek: Dodaj filtr zamówień według wybranego statusu. Zachowaj działanie części podstawowej.
+Wybierz wariant opisany poniżej albo własny dodatek: Dodaj czytelny komunikat o osiągnięciu limitu sztuk. Zachowaj działanie części podstawowej.
 
 **Polecenie:**
 
-1. Przekształć listę zamówień w signal i dodaj computed liczby gotowych. Zmieniaj rekordy niezmiennie przez update.
+1. Dodaj trzeci komponent z datą zamówienia i sumą sztuk ze wspólnego serwisu. Start: 2 sztuki, po dodaniu Notes: 3, po wyczyszczeniu: 0.
 
 Dla własnego pomysłu ustal oczekiwany efekt, pokaż jeden test dodatku i ponownie sprawdź podstawę. Wystarczy krótki komentarz w kodzie.
 
-## Zadanie 6. Zadanie domowe: Status i pasek realizacji
+## Zadanie 6. Zadanie domowe: Wspólny licznik koszyka
 
 **Pliki:** [domowe/app.ts](domowe/app.ts).
 
-**Cel naprawy:** Początkowo status jest nowe, po Zakończ gotowe. Gotowe ma zielony tekst. Szerokość paska 30 oznacza 30%, nie 30 pikseli.
+**Cel naprawy:** Dwa komponenty mają korzystać z jednej instancji serwisu. Dodaj zwiększa oba widoki i sumę o 12 zł. Wyczyść przywraca 0.
 
 **Polecenie:**
 
 1. Uruchom lub skompiluj błędną wersję i porównaj jej zachowanie z wymaganiami.
 2. Znajdź i popraw trzy usterki. Zachowaj poznane mechanizmy i wymagane zachowanie.
 3. Nad każdą poprawką dodaj komentarz CODE REVIEW wyjaśniający przyczynę błędu. W HTML użyj komentarza HTML, a w JS lub TS komentarza //.
-4. Sprawdź: Stan początkowy,zakończenie i szerokość paska 30%. Oddaj poprawiony kod i przygotuj krótkie wyjaśnienie jednej poprawki.
+4. Sprawdź: Zmiana w obu komponentach,kwota 12 zł za sztukę i czyszczenie. Oddaj poprawiony kod i przygotuj krótkie wyjaśnienie jednej poprawki.

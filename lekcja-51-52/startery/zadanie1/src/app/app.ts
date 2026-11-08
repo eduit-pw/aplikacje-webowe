@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
-enum Status { Nowe='nowe', WRealizacji='w-realizacji', Gotowe='gotowe' }
+import { KoszykService } from './koszyk.service';
 
 @Component({selector: 'app-root',standalone: true,template:'<p>Uzupełnij zadanie.</p>'})
 export class App {
-
+koszyk=inject(KoszykService);
 // TODO: metody i powiązania wynikające z polecenia.
 }

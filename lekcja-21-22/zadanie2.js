@@ -1,6 +1,6 @@
-const express = require('express');
+import express from 'express';
 
-const path = require('node:path');
+import * as path from 'node:path';
 
 const app = express();
 

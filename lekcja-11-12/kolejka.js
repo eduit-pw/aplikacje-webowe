@@ -2,9 +2,9 @@
 // - [ ] ETAP B: zaimplementuj logikę i uruchom próbę.
 // - [ ] ETAP C: przygotuj wynik i sprawdź granicę.
 
-const _ = require('lodash');
+import _ from 'lodash';
 
-const { setTimeout: poczekaj } = require('node:timers/promises');
+import { setTimeout as poczekaj } from 'node:timers/promises';
 
 const zestawA = [
   { id: 'D-1', typ: 'druk' },

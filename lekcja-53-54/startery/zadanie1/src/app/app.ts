@@ -1,9 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 
-import { KoszykService } from './koszyk.service';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
-@Component({selector: 'app-root',standalone: true,template:'<p>Uzupełnij zadanie.</p>'})
+@Component({selector: 'app-root',standalone: true,imports: [RouterLink, RouterOutlet],templateUrl: './app.html',styleUrl: './app.css'})
 export class App {
-koszyk=inject(KoszykService);
+
 // TODO: metody i powiązania wynikające z polecenia.
 }

@@ -1,8 +1,10 @@
 # Express: middleware, `next()` i pliki statyczne
 
-W folderze lekcji: npm install, potem node nazwa.js. Używamy CommonJS. Przed uruchomieniem kolejnego serwera zatrzymaj poprzedni przez Ctrl+C.
+W folderze lekcji: npm install, potem node nazwa.js. Używamy ESM (import/export). Przed uruchomieniem kolejnego serwera zatrzymaj poprzedni przez Ctrl+C.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
+
+Środowisko: Node.js 24.x. Pliki `.js` korzystają z `import`/`export`; najbliższy `package.json` ma `"type": "module"`. Katalog bieżącego pliku to `import.meta.dirname`, a katalog terminala to `process.cwd()`. Uruchomienie: `node nazwa.js`.
 
 ## Zadanie 1. Logger żądań | 15 minut, prowadzone
 
@@ -27,7 +29,7 @@ Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 
 
 1. Utwórz katalog `public` oraz pliki `index.html` i `style.css`. Strona ma zawierać tytuł „Pracownia INF.04”, nagłówek oraz odsyłacz do arkusza CSS.
 2. Udostępnij oba pliki pod prefiksem `/static` przy pomocy **jednego** `express.static()`. Wejście na `/` ma przekierowywać na `/static/index.html`.
-3. Nieznany plik ma dawać 404 w JSON. Użyj ścieżki absolutnej skonstruowanej z `__dirname`.
+3. Nieznany plik ma dawać 404 w JSON. Użyj ścieżki absolutnej skonstruowanej z `import.meta.dirname`.
 
 **Oczekiwany wynik - przykład:** GET / przekierowuje do /static/index.html; HTML i CSS są dostępne pod /static.
 

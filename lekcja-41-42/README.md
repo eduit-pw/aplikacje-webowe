@@ -1,4 +1,4 @@
-# Angular: listy, @for, track i @empty
+# Angular: listy, @for i dynamiczne klasy
 
 Projekt Angular 20 standalone jest przygotowany. Po npm install uruchom npx ng serve i otwórz podany adres. Dla zadania N skopiuj pliki startery/zadanieN do projektu z zachowaniem ścieżek. Używaj własnych rozwiązań z wcześniejszych zadań tam, gdzie polecenie je rozwija.
 
@@ -18,19 +18,17 @@ Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 
 
 **Sprawdź również:** Sprawdź listę dwóch elementów i pustą listę.
 
-## Zadanie 2. Tabela i usuwanie po ID | 18 minut, wspólne
+## Zadanie 2. Tabela, usuwanie i wyróżnienie rekordu | 18 minut
 
 **Pliki:** [startery/zadanie2/src/app/app.ts](startery/zadanie2/src/app/app.ts).
 
-**Polecenie:**
+1. Użyj przygotowanych produktów. Zbuduj tabelę: numer od 1, nazwa, cena i przycisk Usuń.
+2. Pętla @for śledzi trwałe ID, a numer wiersza wynika z $index.
+3. Długopis ma promocja=true. Połącz klasę CSS z polem przez `[class.promocja]="p.promocja"`.
+4. Usuń Notes po ID 11. Długopis pozostaje wyróżniony, z numerem wiersza 1 i ID 22.
+5. Usuń ostatni rekord i pokaż pusty stan. Na próbę zmień promocję na false.
 
-1. Kontynuuj na dwóch rekordach. Wyświetl tabelę: numer od 1, nazwa, cena, Usuń.
-2. Przycisk usuwa właściwy ID metodą filter. Pozostałe rekordy mają numerację bez luk.
-3. Oddziel indeks widoku od identyfikatora rekordu.
-
-**Oczekiwany wynik - przykład:** Po usunięciu ID 11 pozostaje Długopis z numerem 1 i ID 22.
-
-**Sprawdź również:** Usuń pierwszy i ostatni rekord; numer porządkowy nie jest ID.
+**Sprawdź:** wyróżnienie jest właściwością rekordu, nie numeru wiersza.
 
 ## Zadanie 3. Galeria z niezależnymi licznikami | 25 minut, samodzielne
 
@@ -46,7 +44,7 @@ Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 
 4. Pobierz zwiększa wyłącznie licznik wskazanej karty. Jest to symulacja, bez pobierania rzeczywistego pliku.
 5. Usuń kasuje wyłącznie kartę o wskazanym ID. Wyczyść listę usuwa wszystkie karty.
 6. Dla pustej listy pokaż Brak zdjęć. Sprawdź niezależność liczników i usuwanie środkowej karty.
-7. Używaj trwałego ID rekordu niezależnego od numeru wiersza w widoku.
+7. Używaj trwałego ID. Dodaj kartom klasę border-success, gdy pobrania > 0; po zmianie kolejności wyróżnienie zostaje przy zdjęciu.
 
 **Oczekiwany wynik - przykład:** Liczniki 0,2,0; dwa kliknięcia Las i jedno Góry dają 2,2,1.
 

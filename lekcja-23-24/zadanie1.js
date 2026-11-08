@@ -1,6 +1,6 @@
-const express = require('express');
+import express from 'express';
 
-const cookieParser = require('cookie-parser');
+import cookieParser from 'cookie-parser';
 
 const app = express();
 

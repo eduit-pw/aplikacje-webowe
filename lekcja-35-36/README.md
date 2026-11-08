@@ -1,6 +1,6 @@
-# TypeScript: unie typów, aliasy i interfejsy
+# TypeScript: unie, aliasy, interfejsy i statusy
 
-W folderze lekcji wykonaj npm install. Kompiluj każdy plik osobno: npx tsc src/zadanie1.ts --target ES2022 --module commonjs --outDir dist, potem node dist/zadanie1.js. Dla następnego zadania zmień nazwę pliku; dla diagnozy użyj src/naprawa.ts, dla pracy domowej domowe/review.ts.
+W folderze lekcji wykonaj `npm install`. Dla zadania 1: `npx tsc -p tsconfig.json`, następnie `node dist/zadanie1.js`. Dla zadania 2: `npx tsc -p tsconfig.zadanie2.json` i `node dist/zadanie2.js`; analogicznie zadanie 3. Diagnoza: `npx tsc -p tsconfig.naprawa.json`, potem `node dist/naprawa.js`. Domowe: `npx tsc -p tsconfig.domowe.json`, potem `node dist/review.js`. Przy globalnej instalacji kompilatora można użyć `tsc` zamiast `npx tsc`.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
 
@@ -19,19 +19,16 @@ Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 
 
 **Sprawdź również:** Sprawdź obie gałęzie unii. Próbną błędną metodę na liczbie usuń po odczytaniu komunikatu.
 
-## Zadanie 2. Katalog kursów | 18 minut, wspólne
+## Zadanie 2. Model kursu i nazwane statusy | 18 minut
 
 **Pliki:** [src/zadanie2.ts](src/zadanie2.ts).
 
-**Polecenie:**
+1. Nauczyciel pokazuje enum `StatusKursu` z wartościami planowany, aktywny i zamknięty. W starterze deklaracja jest gotowa.
+2. Zdefiniuj interfejs `Kurs`: readonly kod, nazwa, godziny, status typu StatusKursu i opcjonalny prowadzący.
+3. Przypisz gotowe dane do tablicy `Kurs[]`. Napisz `opisKursu(kurs): string`, uwzględniający również status i napis brak przy nieobecnym prowadzącym.
+4. Wypisz oba opisy. Spróbuj przypisać do statusu dowolny napis oraz zmienić readonly kod. Odczytaj błędy i usuń próbne zmiany.
 
-1. Utwórz `src/zadanie2.ts`. Interfejs `Kurs` ma wymagane pola `readonly kod: string`, `nazwa: string` i `godziny: number` oraz opcjonalne `prowadzacy?: string`.
-2. Zapisz dwa kursy: `{ kod: 'TS01', nazwa: 'TypeScript', godziny: 12, prowadzacy: 'Ala' }` oraz `{ kod: 'JS01', nazwa: 'JavaScript', godziny: 8 }`. Funkcja `opisKursu(kurs: Kurs): string` wypisuje kod, nazwę, liczbę godzin i prowadzącego; gdy go brak, używa napisu `brak`.
-3. Wypisz dwie linie opisów. Dodaj próbnie w pętli przypisanie `kurs.kod = 'NOWY'`, zaobserwuj błąd, a następnie usuń tę linię.
-
-**Oczekiwany wynik - przykład:** Oba kursy mają opis, a kurs JS01 bez prowadzącego pokazuje brak.
-
-**Sprawdź również:** Próba zmiany readonly kod ma dać błąd kompilacji; usuń ją po sprawdzeniu.
+**Wynik:** TS01 ma status aktywny i prowadzącą Ala; JS01 status planowany i prowadzącego brak. Porównaj enum z unią napisów używaną w zadaniu 3.
 
 ## Zadanie 3. Miniarkusz: raport zgłoszeń | 25 minut, samodzielne
 

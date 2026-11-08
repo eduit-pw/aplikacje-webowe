@@ -1,0 +1,10 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><title>Code review</title>
+<h1>Ulubione materiały</h1><button id="a">Dodaj 101</button><button id="b">Dodaj 202</button>
+<button id="reset">Reset</button><button id="odczyt">Odczytaj w konsoli</button>
+<script type="module">
+import {dodaj,reset,odczytaj} from './review.js';
+document.querySelector('#a').addEventListener('click',()=>dodaj(101));
+document.querySelector('#b').addEventListener('click',()=>dodaj(202));
+document.querySelector('#reset').addEventListener('click',reset);
+document.querySelector('#odczyt').addEventListener('click',()=>console.log(odczytaj()));
+</script></html>

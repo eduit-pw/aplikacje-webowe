@@ -4,11 +4,11 @@
 
 import { Component } from '@angular/core';
 
-import { NgClass, NgStyle } from '@angular/common';
+import { Lista } from './lista';
 
-enum Status { Nowe='nowe', WRealizacji='w-realizacji', Gotowe='gotowe' }
+import { Podsumowanie } from './podsumowanie';
 
-@Component({selector: 'app-root',standalone: true,imports: [NgClass, NgStyle],templateUrl: './app.html',styleUrl: './app.css'})
+@Component({selector: 'app-root',standalone: true,imports: [Lista, Podsumowanie],templateUrl: './app.html',styleUrl: './app.css'})
 export class App {
 
 // TODO: metody i powiązania wynikające z polecenia.

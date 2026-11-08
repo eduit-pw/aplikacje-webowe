@@ -1,6 +1,6 @@
-const path = require('node:path');
+import * as path from 'node:path';
 
-const fs = require('node:fs/promises');
+import * as fs from 'node:fs/promises';
 
 async function uruchom() {
   // TODO: uzupełnij funkcję.

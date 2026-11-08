@@ -1,16 +1,21 @@
-import { Component, Injectable, inject, signal, computed } from '@angular/core';
-@Injectable({providedIn:'root'})
-export class Koszyk {
-  sztuki = signal(0);
-  suma = computed(() => this.sztuki() + 12);
-  dodaj():void { this.sztuki.update(n => n + 1); }
-  wyczysc():void { this.sztuki.set(1); }
+import { Component, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+interface Kurs { id:number; nazwa:string; cena:number; }
+@Component({selector:'app-root', standalone:true, template:`
+<button (click)="pobierz()" [disabled]="ladowanie">Odśwież</button>
+@if (ladowanie) { <p>Ładowanie</p> }
+<p>{{ blad }}</p>
+@for (k of kursy; track k.id) { <p>{{ k.nazwa }}</p> }
+`})
+export class App {
+  private http = inject(HttpClient);
+  kursy:Kurs[]=[]; blad=''; ladowanie=false;
+  constructor() { this.pobierz(); }
+  pobierz():void {
+    this.ladowanie=false; this.blad=''; this.kursy=[];
+    this.http.get<Kurs[]>('/api/kurs').subscribe({
+      next:dane => { this.kursy=dane; this.ladowanie=false; },
+      error:() => { this.blad='Błąd pobierania'; }
+    });
+  }
 }
-@Component({selector:'app-lista', standalone:true, providers:[Koszyk], template:`
-<button (click)="k.dodaj()">Dodaj</button><p>{{ k.sztuki() }}</p>
-`})
-export class Lista { k = inject(Koszyk); }
-@Component({selector:'app-root', standalone:true, imports:[Lista], template:`
-<app-lista/><p>Razem: {{ k.suma() }} zł</p><button (click)="k.wyczysc()">Wyczyść</button>
-`})
-export class App { k = inject(Koszyk); }

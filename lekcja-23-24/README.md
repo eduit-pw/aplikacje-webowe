@@ -1,8 +1,10 @@
-# Express: ciasteczka i sesje
+# Express: ciasteczka, sesja i kontrola dostępu
 
-W folderze lekcji: npm install, potem node nazwa.js. Używamy CommonJS. Przed uruchomieniem kolejnego serwera zatrzymaj poprzedni przez Ctrl+C.
+W folderze lekcji: npm install, potem node nazwa.js. Używamy ESM (import/export). Przed uruchomieniem kolejnego serwera zatrzymaj poprzedni przez Ctrl+C.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
+
+Środowisko: Node.js 24.x. Pliki `.js` korzystają z `import`/`export`; najbliższy `package.json` ma `"type": "module"`. Katalog bieżącego pliku to `import.meta.dirname`, a katalog terminala to `process.cwd()`. Uruchomienie: `node nazwa.js`.
 
 ## Zadanie 1. Preferencja wyglądu w cookie | 15 minut, prowadzone
 
@@ -34,31 +36,23 @@ Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 
 
 **Sprawdź również:** Użyj osobnych profili lub plików cookies. Sprawdź opcje cookie i reset.
 
-## Zadanie 3. Miniarkusz: koszyk i motyw | 25 minut, samodzielne
+## Zadanie 3. Panel pracowni dostępny po zalogowaniu | 25 minut
 
-**Pliki:** [zadanie3.js](zadanie3.js).
+**Pliki:** [zadanie3.js](zadanie3.js), [konto.js](konto.js).
 
-**Dane i kontekst:** Produkty: długopis ID 1/cena 3 i zeszyt ID 2/cena 8. Koszyk należy do sesji, motyw jest osobnym cookie.
+**Dane startowe:** `konto.js` udostępnia gotową funkcję `sprawdzKonto(login, haslo)`. Konto ćwiczebne: login `uczen`, hasło `Pracownia!12`. Funkcja zwraca dane konta bez hasła albo null. Jej implementacja jest dostarczonym narzędziem; celem zadania jest sesja i kontrola dostępu.
 
-**Polecenie:**
+1. Uruchom starter `zadanie3.js`. Przed logowaniem `GET /api/panel` ma zwracać 401 i `Zaloguj się`.
+2. Dodaj middleware `wymagajSesji`. Sprawdza `req.session.uzytkownik`; przy obecnym koncie przekazuje sterowanie przez next().
+3. Dodaj `POST /api/logowanie`. Odczytaj login i hasło z JSON. Niepoprawne dane: 401. Nie zapisuj hasła w sesji.
+4. Po poprawnej weryfikacji wywołaj `req.session.regenerate()`. W callbacku zapisz konto i dopiero wtedy zwróć odpowiedź. Nauczyciel pokazuje ten fragment przed pracą samodzielną.
+5. `GET /api/panel` po poprawnym logowaniu zwraca nazwę konta i komunikat. Podepnij middleware do tej trasy.
+6. `POST /api/wylogowanie` niszczy sesję i usuwa cookie `sid_panel`. Kolejne wejście do panelu daje 401.
+7. Sprawdź klientów A i B z osobnymi plikami cookies: zalogowanie A nie daje dostępu B. Sprawdź też błędne hasło i niepoprawny JSON.
 
-1. GET /api/stan początkowo zwraca {"motyw":"jasny","koszyk":[],"suma":0}. Sesja powstaje dopiero po zmianie koszyka.
-2. POST /api/motyw/:motyw dopuszcza jasny i ciemny, zapisuje cookie na 15 minut i zwraca {motyw}. Inna wartość daje 400 i Niepoprawny motyw.
-3. POST /api/koszyk/:id dodaje jedną sztukę produktu z danych serwera i zwraca bieżący motyw, koszyk i sumę.
-4. Błędny ID, w tym abc,0,02, daje 400 i Niepoprawne id. Poprawny nieznany ID daje 404 i Nie ma produktu. Błąd zachowuje koszyk.
-5. POST /api/koszyk/wyczysc usuwa zawartość koszyka bieżącej sesji i pozostawia motyw. Zarejestruj trasę tak, aby tekst wyczysc nie trafił do obsługi ID.
-6. Sprawdź dwa niezależne koszyki, ponowne dodawanie tych samych produktów i odpowiedź 404 JSON dla innych adresów.
-7. Stan konkretnego klienta przechowuj w jego sesji, zamiast we wspólnej zmiennej globalnej.
+**Wynik:** przed logowaniem 401; po poprawnym logowaniu 200; po wylogowaniu ponownie 401. Dane konta nie zawierają hasła.
 
-**Oczekiwany wynik - przykład:** Zeszyt i długopis dają sumę 11; kolejny zeszyt 19.
-
-**Sprawdź również:** Sprawdź dwa niezależne koszyki, złe ID, wyczyszczenie i zachowanie motywu.
-
-<details><summary>Wskazówka</summary>
-
-Uruchom najmniejszy działający fragment. Sprawdź jeden rekord lub jedną akcję, a potem dodawaj kolejne wymagania.
-
-</details>
+Wolniejsze tempo: najpierw uruchom tylko logowanie i panel, potem dodaj wylogowanie. W środowisku ćwiczebnym używamy lokalnego magazynu sesji. Kompletny system produkcyjny wymaga dalszych zabezpieczeń i konfiguracji.
 
 ## Zadanie 4. Diagnoza: Wspólny licznik wszystkich użytkowników | 15 minut, diagnoza
 
@@ -75,18 +69,11 @@ Uruchom najmniejszy działający fragment. Sprawdź jeden rekord lub jedną akcj
 
 W testy.md zapisz trzy próby: typową, graniczną i własną, z oczekiwaniem i rzeczywistym wynikiem. Dodaj krótką diagnozę.
 
-## Zadanie 5. Własne ulepszenie - dla chętnych
+## Zadanie 5. Własne ulepszenie: licznik wizyt w panelu
 
-**Punkt wyjścia:** własna, działająca część podstawowa wskazana w poleceniu.
-
-Wybierz wariant opisany poniżej albo własny dodatek: Dodaj zapamiętaną w cookie preferencję rozmiaru tekstu. Zachowaj działanie części podstawowej.
-
-**Polecenie:**
-
-1. Rozszerz zadanie 3 o `POST /api/koszyk/zamknij`: zniszcz całą sesję bieżącego klienta, usuń cookie `sid_inf04` i zwróć `{"zamknieto":true}`. Preferencja `motyw` w osobnym cookie pozostaje.
-2. Po ponownym dodaniu zeszytu koszyk ma tylko jedną pozycję i sumę 8. Dodaj trasę **przed** `POST /api/koszyk/:id`, aby tekst `zamknij` nie został uznany za ID.
-
-Dla własnego pomysłu ustal oczekiwany efekt, pokaż jeden test dodatku i ponownie sprawdź podstawę. Wystarczy krótki komentarz w kodzie.
+1. Po zalogowaniu zliczaj wejścia do panelu w bieżącej sesji.
+2. W odpowiedzi dodaj pole `wizyty`. Klienci A i B mają osobne liczniki.
+3. Wylogowanie i ponowne logowanie rozpoczyna nowy licznik. Możesz zamiast tego zaproponować własne ulepszenie i sprawdzić, czy ochrona panelu nadal działa.
 
 ## Zadanie 6. Zadanie domowe: Prywatny licznik odwiedzin
 

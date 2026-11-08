@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-
-@Component({selector: 'app-root',standalone: true,template:'<p>Uzupełnij zadanie.</p>'})
+enum Status { Nowe='nowe', WPracy='w-pracy', Gotowe='gotowe' }
+@Component({selector:'app-root',standalone:true,template:`<h1>Status zlecenia</h1><!-- TODO: przyciski, @switch, kolor obramowania -->`,styles:[`section{border:3px solid;padding:1rem}`]})
 export class App {
-dostepny = true;
-// TODO: metody i powiązania wynikające z polecenia.
+ readonly Status=Status;
+ status=Status.Nowe;
+ // TODO: metoda dobierająca kolor.
 }

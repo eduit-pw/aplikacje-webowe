@@ -1,8 +1,11 @@
 {
   "name": "lekcja-19-20",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "express": "5.2.1"
+  },
+  "engines": {
+    "node": ">=24.2.0 <25"
   }
 }

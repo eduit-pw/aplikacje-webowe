@@ -1,5 +1,5 @@
-const express = require('express');
-const { MongoClient, ObjectId } = require('mongodb');
+import express from 'express';
+import { MongoClient, ObjectId } from 'mongodb';
 async function main() {
   const klient = new MongoClient(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017');
   await klient.connect();

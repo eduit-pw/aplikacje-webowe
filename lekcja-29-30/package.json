@@ -2,9 +2,12 @@
   "name": "temat-15",
   "version": "1.0.0",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "express": "5.2.1",
     "mongodb": "6.20.0"
+  },
+  "engines": {
+    "node": ">=24.2.0 <25"
   }
 }

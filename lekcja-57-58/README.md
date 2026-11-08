@@ -1,34 +1,31 @@
-# Powtórzenie: Angular w małych ćwiczeniach
+# Trening przed próbą części webowej
 
-Powtórz listy i trwałe ID, zdarzenia, komunikację komponentów, formularze oraz walidację. Każde ćwiczenie jest osobne. W folderze wykonaj npm install i npx ng serve. Przed kolejnym ćwiczeniem skopiuj odpowiedni starter do src/app/app.ts. Wszystkie dane są przygotowane.
+Przećwicz łączenie poznanych elementów Angulara: serwis, komponenty, signal, computed, formularz i walidację. Zadanie jest ćwiczeniem samodzielnego składania aplikacji. W folderze wykonaj npm install i npx ng serve.
 
-## 1. Stan wybranego rekordu
+Pliki: [app.ts](src/app/app.ts), [kontrola.service.ts](src/app/kontrola.service.ts). Dane są przygotowane; uzupełnij TODO.
 
-Starter: [zadanie1/app.ts](startery/zadanie1/src/app/app.ts).
+## 1. Jedno miejsce przechowywania danych
 
-1. Wyświetl przygotowane przesyłki przez @for, z numeracją od 1 i track po id.
-2. Pokaż etykietę oraz Oczekuje albo Odebrana.
-3. Przycisk Odbierz zmienia stan tylko wskazanego rekordu. Odebrany rekord ma zablokowany przycisk; ponowna próba nie zmienia innych danych.
-4. Dla pustej tablicy pokaż Brak przesyłek.
+1. Zapoznaj się z PunktKontroli. Lista początkowa zawiera trzy niewykonane punkty kontroli pracowni.
+2. Dodaj w serwisie przelacz(id), zmieniające stan tylko wskazanego punktu. Aktualizuj sygnał nową tablicą i zmieniony rekord nowym obiektem.
+3. Dodaj computed gotowe i postep. Postęp jest zaokrąglonym procentem wykonanych pozycji; dla pustej listy wynosi 0.
+4. Przewidź podsumowanie po oznaczeniu jednego z trzech punktów: 1 z 3, 33%.
 
-Sprawdź odbiór środkowego rekordu: E-27 jest odebrana, pozostałe nadal oczekują. Zmień kolejność i sprawdź przypisanie stanu do ID.
+## 2. Dwa komponenty, wspólny wynik
 
-## 2. Wiadomość od dziecka do rodzica
+1. Lista wyświetla punkty przez @for z trwałym ID i przyciskiem Zmień stan.
+2. Postep pokazuje liczbę wykonanych, wszystkich oraz procent.
+3. Oba komponenty korzystają z tej samej instancji serwisu. Umieść je w App.
+4. Sprawdź zmianę środkowego punktu, powrót do stanu niewykonanego oraz ukończenie wszystkich: 100%.
 
-Starter: [zadanie2/app.ts](startery/zadanie2/src/app/app.ts).
+## 3. Dodanie własnego punktu
 
-1. Etykieta ma wymagane wejście tytul typu string i wyjście wskazano typu string.
-2. Przycisk dziecka emituje aktualny tytuł. Rodzic przechowuje ostatnią otrzymaną wiadomość.
-3. Wyświetl dwa dzieci z tytułami Północ i Południe. Początkowa wiadomość rodzica: Brak.
-4. Kliknij kolejno oba przyciski i sprawdź wynik oraz brak samodzielnej zmiany wejścia przez dziecko.
+1. Powiąż pole opisu z ngModel i obsłuż submit. Metoda serwisu dodaje przycięty opis od 1 do 50 znaków; nowa pozycja jest niewykonana i ma nowe ID.
+2. Odrzuć same spacje i zbyt długi opis, zachowując listę. Pokaż czytelny komunikat.
+3. Po sukcesie wyczyść pole i błąd. Podsumowanie wynika z danych, bez ręcznego zwiększania osobnych liczników.
+4. Sprawdź dodanie czwartego punktu: jeśli jeden punkt wykonano, postęp zmienia się z 33% na 25%.
 
-## 3. Podgląd obliczenia w formularzu
+Własne ulepszenie: dodaj filtr wykonanych pozycji albo zmianę stylu ukończonego punktu. Sprawdź, czy ukrycie pozycji zachowuje jej dane i poprawne podsumowanie. Przypomnij też działanie routingu i obsługi błędu HTTP na wcześniejszym ćwiczeniu.
 
-Starter: [zadanie3/app.ts](startery/zadanie3/src/app/app.ts).
 
-1. Powiąż pola kilometrów i stawki z ngModel. Początkowo kilometry są puste, stawka 0.9.
-2. Wymagaj skończonych, nieujemnych liczb. Puste pole nie jest zerem.
-3. Przy poprawnych danych pokazuj na żywo kwotę zaokrągloną do dwóch miejsc. Przy błędzie pokaż Uzupełnij poprawne dane.
-4. Reset przywraca wartości początkowe. Dla 12.5 km i stawki 0.9 oczekuj 11.25 zł.
-
-Sprawdź zero, puste pole, wartość ujemną i Reset. Własne ulepszenie: dodaj czytelne formatowanie lub dodatkowy przycisk korzystający z poznanych mechanizmów.
+Ćwicz pracę na czas, sprawdzanie wymagań i kompletne oddanie projektu. Te ćwiczenia nie są treścią próby przeprowadzanej na lekcji.

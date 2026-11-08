@@ -1,8 +1,12 @@
 # Node.js: środowisko, REPL, asynchroniczność i npm
 
-Node.js i npm. W folderze lekcji wykonaj npm install, potem node nazwa.js. Używamy CommonJS.
+Node.js i npm. W folderze lekcji wykonaj npm install, potem node nazwa.js. Używamy ESM (import/export).
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
+
+Środowisko: Node.js 24.x. Pliki `.js` korzystają z `import`/`export`; najbliższy `package.json` ma `"type": "module"`. Katalog bieżącego pliku to `import.meta.dirname`, a katalog terminala to `process.cwd()`. Uruchomienie: `node nazwa.js`.
+
+W gotowych szkieletach `import.meta.main` sprawdza, czy plik uruchomiono bezpośrednio przez node. Ten element startu jest dostarczony; działa od Node.js 24.2.
 
 ## Zadanie 1. Środowisko, REPL i pierwszy pakiet | 15 minut, prowadzone
 

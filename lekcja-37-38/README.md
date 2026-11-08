@@ -1,6 +1,6 @@
 # TypeScript: klasy, konstruktory, dostęp i dziedziczenie
 
-W folderze lekcji wykonaj npm install. Kompiluj każdy plik osobno: npx tsc src/zadanie1.ts --target ES2022 --module commonjs --outDir dist, potem node dist/zadanie1.js. Dla następnego zadania zmień nazwę pliku; dla diagnozy użyj src/naprawa.ts, dla pracy domowej domowe/review.ts.
+W folderze lekcji wykonaj `npm install`. Dla zadania 1: `npx tsc -p tsconfig.json`, następnie `node dist/zadanie1.js`. Dla zadania 2: `npx tsc -p tsconfig.zadanie2.json` i `node dist/zadanie2.js`; analogicznie zadanie 3. Diagnoza: `npx tsc -p tsconfig.naprawa.json`, potem `node dist/naprawa.js`. Domowe: `npx tsc -p tsconfig.domowe.json`, potem `node dist/review.js`. Przy globalnej instalacji kompilatora można użyć `tsc` zamiast `npx tsc`.
 
 Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 jest domowe. Rozwiązuj kolejne punkty i sprawdzaj działanie na bieżąco. Opis testów oddajesz w testy.md tylko przy zadaniu 4.
 

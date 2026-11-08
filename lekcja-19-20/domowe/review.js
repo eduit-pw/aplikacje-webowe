@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 const app = express();
 const seans = { id: 7, cena: 20 };
 app.get('/seanse/:id', (req, res) => {

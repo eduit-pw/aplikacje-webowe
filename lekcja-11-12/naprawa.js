@@ -1,4 +1,4 @@
-const { setTimeout: poczekaj } = require('node:timers/promises');
+import { setTimeout as poczekaj } from 'node:timers/promises';
 
 async function obsluz(zgloszenie) {
   poczekaj(30, `Gotowe: ${zgloszenie.id}`);

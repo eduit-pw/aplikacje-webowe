@@ -1,6 +1,6 @@
-const fs = require('node:fs/promises');
+import * as fs from 'node:fs/promises';
 
-const path = require('node:path');
+import * as path from 'node:path';
 
 async function czyIstnieje(plik) {
   // TODO: uzupełnij funkcję.

@@ -2,7 +2,7 @@
 // - [ ] ETAP B: zaimplementuj logikę i uruchom próbę.
 // - [ ] ETAP C: przygotuj wynik i sprawdź granicę.
 
-const express = require('express');
+import express from 'express';
 
 const app = express();
 

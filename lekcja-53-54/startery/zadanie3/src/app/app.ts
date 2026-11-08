@@ -4,11 +4,9 @@
 
 import { Component } from '@angular/core';
 
-import { Lista } from './lista';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
-import { Podsumowanie } from './podsumowanie';
-
-@Component({selector: 'app-root',standalone: true,imports: [Lista, Podsumowanie],templateUrl: './app.html',styleUrl: './app.css'})
+@Component({selector: 'app-root',standalone: true,imports: [RouterLink, RouterOutlet],templateUrl: './app.html',styleUrl: './app.css'})
 export class App {
 
 // TODO: metody i powiązania wynikające z polecenia.

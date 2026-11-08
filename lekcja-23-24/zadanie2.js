@@ -1,6 +1,6 @@
-const express = require('express');
+import express from 'express';
 
-const session = require('express-session');
+import session from 'express-session';
 
 const app = express();
 

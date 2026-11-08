@@ -1,6 +1,9 @@
 {
   "name": "lekcja-15-16",
   "private": true,
-  "type": "commonjs",
-  "dependencies": {}
+  "type": "module",
+  "dependencies": {},
+  "engines": {
+    "node": ">=24.2.0 <25"
+  }
 }
