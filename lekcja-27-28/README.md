@@ -27,7 +27,15 @@ Wykonaj zadania 1-4. Zadanie 5 to własne ulepszenie dla chętnych, a zadanie 6 
 1. Na kolekcji `inf04_t14.kursy` wykonaj pięć odczytów. Każdy filtr wpisz w polu **Filter** i uruchom przyciskiem **Find**.
 2. Zapisz otrzymane wartości `kod`. Przy piątym zapytaniu otwórz **Options**, wpisz dokumenty w polach **Sort** i **Project**, a potem uruchom zapytanie.
 3. Nie zmieniaj dokumentów.
-4. | Próba | Wymaganie | Oczekiwane kody | |---:|---|---| | 1 | Kursy podstawowe. | `JS01`, `PY01`, `DB01` (bez zadanej kolejności). | | 2 | Kursy z tagiem `web`. | `JS01`, `RE01` (równość dopasowuje element tablicy). | | 3 | Prowadzący z Gliwic. | `PY01`, `EX01`, `RE01`. | | 4 | Kursy trwające co najmniej 15 godzin. | `PY01`, `EX01`, `RE01`. | | 5 | Kursy zaawansowane, posortowane malejąco po godzinach, pokazujące tylko `kod` i `nazwa`. | `EX01`, potem `RE01`. | Dla próby 5 dobierz Sort i Project. Nie zmieniaj zapisanych dokumentów.
+4. Wykonaj pięć prób z tabeli. Dla próby 5 dobierz Sort i Project. Nie zmieniaj zapisanych dokumentów.
+
+| Próba | Wymaganie | Oczekiwane kody |
+|---:|---|---|
+| 1 | Kursy podstawowe. | `JS01`, `PY01`, `DB01` (bez zadanej kolejności). |
+| 2 | Kursy z tagiem `web`. | `JS01`, `RE01` (równość dopasowuje element tablicy). |
+| 3 | Prowadzący z Gliwic. | `PY01`, `EX01`, `RE01`. |
+| 4 | Kursy trwające co najmniej 15 godzin. | `PY01`, `EX01`, `RE01`. |
+| 5 | Kursy zaawansowane, posortowane malejąco po godzinach, pokazujące tylko `kod` i `nazwa`. | `EX01`, potem `RE01`. |
 
 **Oczekiwany wynik - przykład:** Kursy podstawowe: JS01,PY01,DB01; zaawansowane malejąco po godzinach: EX01,RE01.
 
@@ -66,7 +74,7 @@ Uruchom najmniejszy działający fragment. Sprawdź jeden rekord lub jedną akcj
 **Polecenie:**
 
 1. W osobnej kolekcji diagnostyka umieść {"id":1,"cena":12} i {"id":2,"cena":"12"}. Przed filtrowaniem przewidź wyniki {"cena":12} oraz {"cena":"12"}.
-2. Następnie w Compass poprawia drugi dokument tak, by cena była liczbą, i powtarza filtry. Oczekuje obydwu ID w filtrze liczbowym.
+2. W Compassie zmień typ ceny w drugim dokumencie na liczbę i powtórz oba filtry. Filtr liczbowy powinien teraz zwrócić oba ID.
 3. Nie zmieniaj kolekcji kursy potrzebnej w tym temacie.
 
 **Oczekiwany wynik - przykład:** Przed poprawką filtr liczbowy wybiera ID 1, tekstowy ID 2. Po poprawce liczbowy wybiera oba.

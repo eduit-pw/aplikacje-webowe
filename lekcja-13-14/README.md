@@ -86,7 +86,7 @@ W testy.md zapisz trzy próby: typową, graniczną i własną, z oczekiwaniem i 
 
 ## Zadanie 5. Własne ulepszenie - dla chętnych
 
-**Pliki:** [zadanie5/robocze/sesja.tmp](zadanie5/robocze/sesja.tmp), [zadanie5/robocze/podglad.tmp](zadanie5/robocze/podglad.tmp), [zadanie5/robocze/notatki.txt](zadanie5/robocze/notatki.txt).
+**Pliki:** `zadanie5/robocze/sesja.tmp`, `zadanie5/robocze/podglad.tmp`, [zadanie5/robocze/notatki.txt](zadanie5/robocze/notatki.txt).
 
 Wybierz wariant opisany poniżej albo własny dodatek: Dodaj osobny log pomiarów bez alarmu, zachowując oryginalny log alarmów. Zachowaj działanie części podstawowej.
 
